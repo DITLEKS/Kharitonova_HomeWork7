@@ -1,0 +1,10 @@
+import requests
+
+response = requests.get('https://jsonplaceholder.typicode.com/posts')
+posts = response.json()
+
+# Выводим заголовки и тело первых 5 постов
+for i, post in enumerate(posts[:5]):
+    print(f"Post {i+1}:")
+    print(f"Title: {post['title']}")
+    print(f"Body: {post['body']}\n")
